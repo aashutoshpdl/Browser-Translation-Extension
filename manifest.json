@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TMT Translate Extension",
+  "version": "1.0",
+  "description": "Translates web content in real time using the TMT API.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://tmt.ilprl.ku.edu.np/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
